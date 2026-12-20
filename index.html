@@ -2662,7 +2662,7 @@ window.VP = window.VP || {};
         ? '<span class="up-eff"><b>' + UI.upValue(u, lv) + '</b> 최대</span>'
         : '<span class="up-eff"><s>' + UI.upValue(u, lv) + '</s>→ <b>' + UI.upValue(u, lv + 1) + '</b></span>';
       card.innerHTML =
-        '<div class="up-ic"><img src="assets/' + u.icon + '.webp" alt=""></div>' +
+        '<div class="up-ic"><img src="' + VP.asset(u.icon) + '" alt=""></div>' +
         '<div class="up-body">' +
           '<div class="up-top"><span class="up-name">' + u.name + '</span><span class="up-lv">Lv.' + lv + ' / ' + u.max + '</span></div>' +
           '<div class="up-pips">' + pips + '</div>' +
@@ -2684,7 +2684,7 @@ window.VP = window.VP || {};
       card.className = 'skin-card' + (eq ? ' eq' : '');
       card.dataset.skin = s.key;
       card.innerHTML =
-        '<img src="assets/' + s.icon + '.webp" alt="">' +
+        '<img src="' + VP.asset(s.icon) + '" alt="">' +
         '<div class="sk-n">' + s.name + '</div>' +
         '<div class="sk-d">' + s.desc + '</div>' +
         (eq ? '<button class="btn cyan" disabled>장착 중</button>'
@@ -2705,7 +2705,7 @@ window.VP = window.VP || {};
       el.innerHTML =
         '<div class="bc-no">0' + (i + 1) + '</div>' +
         (k ? '<div class="bc-clr">✦ 격파</div>' : '<div class="bc-clr" style="opacity:.5">미격파</div>') +
-        '<div class="bc-img"><img src="assets/' + b.img + '.webp" alt=""></div>' +
+        '<div class="bc-img"><img src="' + VP.asset(b.img) + '" alt=""></div>' +
         '<div class="bc-name">' + (k ? b.name : '???') + '</div>' +
         '<div class="bc-en">' + (k ? b.en : 'LOCKED') + '</div>' +
         '<div class="bc-desc">' + (k ? b.desc : '격파하면 도감에 기록됩니다.') + '</div>';
@@ -2716,7 +2716,7 @@ window.VP = window.VP || {};
       const d = D.DRONES[k];
       const el = document.createElement('div');
       el.className = 'drone-card';
-      el.innerHTML = '<img src="assets/' + d.img + '.webp" alt=""><div><b>' + d.name + '</b><span>체력 ' + d.hp + ' · 격파 시 코어 +3</span></div>';
+      el.innerHTML = '<img src="' + VP.asset(d.img) + '" alt=""><div><b>' + d.name + '</b><span>체력 ' + d.hp + ' · 격파 시 코어 +3</span></div>';
       dg.appendChild(el);
     });
     const ag = $('achGrid'); ag.innerHTML = '';
@@ -2758,7 +2758,7 @@ window.VP = window.VP || {};
     ];
     $('rStats').innerHTML = stats.map(x => '<div class="res-stat' + (x[2] ? ' hl' : '') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
     const gained = s.gainedCores || 0;
-    $('rCores').innerHTML = '<img src="assets/core_shard.webp" alt=""><span>+ ' + fmt(gained) + ' 코어 획득 (보유 ' + fmt(save.cores) + ')</span>';
+    $('rCores').innerHTML = '<img src="' + VP.asset('core_shard') + '" alt=""><span>+ ' + fmt(gained) + ' 코어 획득 (보유 ' + fmt(save.cores) + ')</span>';
     let note = '';
     if (!isFail && s.kind === 'campaign') note = '오버드라이브가 개방되었습니다 — 무한 층에 도전해 기록을 세워 보세요.';
     else if (!isFail && s.mode === 'overdrive') note = '다음 층은 보스 체력이 1.42배로 강화됩니다.';
@@ -2810,7 +2810,7 @@ window.VP = window.VP || {};
     const modeLabel = G.mode === 'overdrive' ? '오버드라이브 · ' + G.floor + '층' : (G.mode === 'daily' ? '오늘의 테이블 · 변형 ' + G.daily : '캠페인 · 스테이지 ' + (G.stageIdx + 1) + ' / 5');
     L.innerHTML =
       '<div class="side-en">BOSS ' + (G.boss.idx + 1) + ' / 5</div>' +
-      '<img class="side-boss" src="assets/' + G.boss.img + '.webp" alt="">' +
+      '<img class="side-boss" src="' + VP.asset(G.boss.img) + '" alt="">' +
       '<div class="side-name" style="color:' + G.boss.color + '">' + G.boss.name + '</div>' +
       '<div class="side-en">' + G.boss.en + '</div>' +
       '<div class="side-desc">' + G.boss.def.desc + '</div>';
